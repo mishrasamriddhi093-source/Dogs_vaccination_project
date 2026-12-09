@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Paw Ward – Community Anti-rabies &amp; Stray Dog Welfare</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Instrument+Sans:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#EDF1EA;--surface:#FFFFFF;--ink:#16231F;--muted:#5A6B64;--line:#D3DCD5;--brand:#1F5C4D;--brand-ink:#FFFFFF;--red:#C42B26;--red-bg:#FBE6E4;--amber:#8A5E00;--amber-bg:#FBEFCF;--ok:#1E7A4F;--ok-bg:#DDF1E5;color-scheme:light;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0F1815;--surface:#17231F;--ink:#E6EFEA;--muted:#9DB0A7;--line:#2A3B35;--brand:#5FC2A5;--brand-ink:#06201A;--red:#FF8A82;--red-bg:#3A1B19;--amber:#F0C257;--amber-bg:#3A2E0F;--ok:#6FD6A0;--ok-bg:#12301F;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0F1815;--surface:#17231F;--ink:#E6EFEA;--muted:#9DB0A7;--line:#2A3B35;--brand:#5FC2A5;--brand-ink:#06201A;--red:#FF8A82;--red-bg:#3A1B19;--amber:#F0C257;--amber-bg:#3A2E0F;--ok:#6FD6A0;--ok-bg:#12301F;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 "Instrument Sans",system-ui,sans-serif}
+h1,h2,h3{font-family:"Bricolage Grotesque","Instrument Sans",sans-serif;margin:0;line-height:1.15}
+.wrap{max-width:1040px;margin:0 auto;padding:0 16px}
+header.top{background:var(--brand);color:var(--brand-ink);padding:28px 0 22px}
+header.top h1{font-size:clamp(1.8rem,5vw,2.8rem);font-weight:800;letter-spacing:-.02em}
+header.top p{margin:6px 0 0;max-width:60ch;opacity:.9}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:20px}
+.stat{background:rgba(255,255,255,.12);border-radius:10px;padding:10px 12px}
+.stat b{display:block;font:800 1.9rem/1 "Bricolage Grotesque",sans-serif}
+.stat span{font-size:.85rem;opacity:.9}
+.stat.alert{background:var(--red-bg);color:var(--red)}
+.stat.alert span{opacity:1}
+nav.tabs{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav.tabs .wrap{display:flex;gap:4px;overflow-x:auto}
+nav.tabs button{flex:none;background:none;border:0;border-bottom:3px solid transparent;padding:14px 14px 11px;font:600 .95rem "Instrument Sans",sans-serif;color:var(--muted);cursor:pointer}
+nav.tabs button[aria-selected="true"]{color:var(--ink);border-color:var(--brand)}
+:focus-visible{outline:3px solid var(--brand);outline-offset:2px;border-radius:4px}
+main{padding:22px 0 60px}
+section.panel[hidden]{display:none}
+.lead{color:var(--muted);margin:4px 0 18px;max-width:65ch}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px}
+.grid2{display:grid;grid-template-columns:330px 1fr;gap:18px;align-items:start}
+form.card{display:grid;gap:12px}
+label{display:grid;gap:4px;font-weight:600;font-size:.9rem}
+input,select,textarea{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:9px 10px;width:100%}
+input[type=checkbox]{width:auto}
+label.chk{display:flex;gap:8px;align-items:center;font-weight:500}
+.btn{font:600 .9rem "Instrument Sans",sans-serif;background:var(--brand);color:var(--brand-ink);border:0;border-radius:8px;padding:10px 14px;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn.sm{padding:6px 10px;font-size:.82rem}
+.btn.danger{color:var(--red);border-color:var(--red)}
+.tools{display:flex;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.tools input{flex:1;min-width:160px}.tools select{width:auto}
+.dogs{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.dog{background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+.dog.over{border-color:var(--red);box-shadow:inset 4px 0 0 var(--red)}
+.ph{aspect-ratio:16/10;display:grid;place-items:center;font:800 3rem "Bricolage Grotesque",sans-serif;color:#fff}
+.ph img{width:100%;height:100%;object-fit:cover}
+.dog .b{padding:12px 14px 14px;display:grid;gap:8px}
+.dog h3{font-size:1.25rem}
+.corner{margin:0;color:var(--muted);font-size:.9rem}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{font-size:.78rem;font-weight:600;padding:3px 9px;border-radius:99px;background:var(--bg);color:var(--muted)}
+.chip.red{background:var(--red-bg);color:var(--red)}.chip.amber{background:var(--amber-bg);color:var(--amber)}.chip.ok{background:var(--ok-bg);color:var(--ok)}
+.act{display:flex;gap:6px;flex-wrap:wrap}
+.empty{padding:28px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:12px}
+.row{display:grid;grid-template-columns:1fr auto;gap:8px 14px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:10px}
+.row.over{border-color:var(--red);background:var(--red-bg)}
+.row h3{font-size:1.05rem}.row p{margin:0;color:var(--muted);font-size:.88rem}
+.count{font:800 1.5rem/1 "Bricolage Grotesque",sans-serif;text-align:right}
+.count small{display:block;font:500 .75rem "Instrument Sans",sans-serif;color:var(--muted)}
+.row.over .count{color:var(--red)}.row.over .count small{color:var(--red)}
+.bar{grid-column:1/-1;height:6px;background:var(--line);border-radius:6px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--ok)}.row.over .bar i{background:var(--red)}.row.soon .bar i{background:var(--amber)}
+.scroll{overflow-x:auto}
+table.feed{border-collapse:collapse;width:100%;min-width:640px;background:var(--surface);border:1px solid var(--line)}
+.feed th,.feed td{border:1px solid var(--line);padding:6px 8px;text-align:left;font-size:.82rem;vertical-align:top}
+.feed th{background:var(--bg)}
+.slot{display:flex;justify-content:space-between;gap:4px;align-items:center;margin:2px 0;padding:2px 6px;border-radius:6px}
+.slot.m{background:var(--amber-bg);color:var(--amber)}.slot.e{background:var(--ok-bg);color:var(--ok)}
+.slot button{border:0;background:none;color:inherit;cursor:pointer;font-size:1rem;line-height:1}
+.msg{font-size:.88rem;min-height:1.3em}.msg.err{color:var(--red)}
+.note{background:var(--amber-bg);color:var(--amber);border-radius:10px;padding:10px 12px;font-size:.88rem;margin-top:12px}
+#toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:99px;font-size:.9rem;opacity:0;pointer-events:none;transition:opacity .2s}
+#toast.on{opacity:1}
+@media(max-width:760px){.grid2{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <h1>Paw Ward</h1>
+  <p>One shared board for your ward’s street dogs: who is vaccinated, who is due a booster, who needs sterilizing, and who feeds where.</p>
+  <div class="stats" aria-live="polite">
+    <div class="stat"><b id="sTotal">0</b><span>dogs registered</span></div>
+    <div class="stat"><b id="sVax">0%</b><span>currently vaccinated</span></div>
+    <div class="stat"><b id="sSter">0%</b><span>sterilized</span></div>
+    <div class="stat alert" id="sOverBox"><b id="sOver">0</b><span>boosters overdue</span></div>
+  </div>
+</div></header>
+
+<nav class="tabs" aria-label="Sections"><div class="wrap" role="tablist">
+  <button role="tab" id="t-dogs" aria-selected="true" data-tab="dogs">Dog registry</button>
+  <button role="tab" id="t-boost" aria-selected="false" data-tab="boost">Booster countdown</button>
+  <button role="tab" id="t-ster" aria-selected="false" data-tab="ster">Sterilization requests</button>
+  <button role="tab" id="t-feed" aria-selected="false" data-tab="feed">Feeder schedule</button>
+</div></nav>
+
+<main><div class="wrap">
+
+<section class="panel" id="p-dogs" role="tabpanel" aria-labelledby="t-dogs">
+  <div class="grid2">
+    <form class="card" id="dogForm">
+      <h2>Add a dog</h2>
+      <label>Local name<input id="dName" required maxlength="30" placeholder="e.g. Bhuri"></label>
+      <label>Territory (street corner)<input id="dCorner" required maxlength="50" placeholder="e.g. Gate 2 chowk"></label>
+      <label>Photo<input id="dPhoto" type="file" accept="image/*"></label>
+      <label>Last anti-rabies shot<input id="dVax" type="date"></label>
+      <label class="chk"><input id="dSter" type="checkbox"> Already sterilized</label>
+      <button class="btn" type="submit">Save dog</button>
+      <div class="msg" id="dMsg" role="status"></div>
+    </form>
+    <div>
+      <div class="tools">
+        <input id="q" type="search" placeholder="Search by name or corner" aria-label="Search dogs">
+        <select id="f" aria-label="Filter dogs">
+          <option value="all">All dogs</option><option value="over">Booster overdue / never given</option>
+          <option value="unster">Not sterilized</option><option value="ok">Fully covered</option>
+        </select>
+      </div>
+      <div class="dogs" id="dogList"></div>
+    </div>
+  </div>
+</section>
+
+<section class="panel" id="p-boost" role="tabpanel" aria-labelledby="t-boost" hidden>
+  <h2>Annual booster countdown</h2>
+  <p class="lead">Every dog needs a rabies booster each year. The list is sorted by what is most urgent; overdue dogs are in red.</p>
+  <div id="boostList"></div>
+</section>
+
+<section class="panel" id="p-ster" role="tabpanel" aria-labelledby="t-ster" hidden>
+  <div class="grid2">
+    <form class="card" id="reqForm">
+      <h2>Request a catch-and-release visit</h2>
+      <label>Territory (street corner)<input id="rCorner" list="corners" required maxlength="50"></label>
+      <label>Unsterilized dogs in the pack<input id="rCount" type="number" min="1" max="30" value="1" required></label>
+      <label>Your name<input id="rName" required maxlength="40"></label>
+      <label>Phone or email<input id="rContact" required maxlength="60"></label>
+      <label>Notes for the municipal team<textarea id="rNote" rows="3" maxlength="200" placeholder="Where the pack rests, time of day, any nursing mothers"></textarea></label>
+      <button class="btn" type="submit">Send request</button>
+    </form>
+    <div><h2>Requests log</h2><p class="lead">Update the status as the municipal team responds.</p><div id="reqList"></div></div>
+  </div>
+</section>
+
+<section class="panel" id="p-feed" role="tabpanel" aria-labelledby="t-feed" hidden>
+  <div class="grid2">
+    <form class="card" id="feedForm">
+      <h2>Book a feeding slot</h2>
+      <label>Territory<input id="fCorner" list="corners" required maxlength="50"></label>
+      <label>Day<select id="fDay"></select></label>
+      <label>Time<select id="fSlot"><option value="m">Morning (7–9 am)</option><option value="e">Evening (6–8 pm)</option></select></label>
+      <label>Feeder name<input id="fName" required maxlength="30"></label>
+      <button class="btn" type="submit">Book slot</button>
+      <div class="msg" id="fMsg" role="status"></div>
+      <div class="note">One feeder per territory per slot keeps packs from fighting over food. Pick up bowls within 30 minutes so leftovers do not attract waste and rats.</div>
+    </form>
+    <div><h2>Weekly board</h2><p class="lead" id="uncovered"></p><div class="scroll" id="feedGrid"></div></div>
+  </div>
+</section>
+
+<datalist id="corners"></datalist>
+</div></main>
+<div id="toast" role="status"></div>
+
+<script>
+(function(){
+var KEY="pawward-v1", DAYS=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
+var $=function(s){return document.querySelector(s)};
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function uid(){return Math.random().toString(36).slice(2,9)}
+var today=new Date();today.setHours(0,0,0,0);
+function iso(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+function ago(n){var d=new Date(today);d.setDate(d.getDate()-n);return iso(d)}
+function fmt(d){return d.toLocaleDateString("en-IN",{day:"numeric",month:"short",year:"numeric"})}
+function seed(){return{dogs:[
+ {id:uid(),name:"Bhuri",corner:"Gate 2 chowk",photo:"",vax:ago(120),ster:true},
+ {id:uid(),name:"Kaalu",corner:"Gate 2 chowk",photo:"",vax:ago(350),ster:false},
+ {id:uid(),name:"Moti",corner:"Temple lane",photo:"",vax:ago(400),ster:false},
+ {id:uid(),name:"Tinku",corner:"Market corner",photo:"",vax:"",ster:false}],
+ reqs:[],feeds:[]}}
+var S;
+try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){S=null}
+if(!S||!S.dogs)S=seed();
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast("Storage is full. Try smaller photos.")}}
+var tt;function toast(m){var t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(tt);tt=setTimeout(function(){t.classList.remove("on")},2400)}
+
+function due(d){if(!d.vax)return null;var x=new Date(d.vax+"T00:00:00");x.setFullYear(x.getFullYear()+1);return x}
+function left(d){var x=due(d);return x?Math.round((x-today)/864e5):null}
+function state(d){var l=left(d);if(l===null)return"never";if(l<0)return"over";if(l<=30)return"soon";return"ok"}
+function hue(s){var h=0;for(var i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))%360;return h}
+
+function stats(){
+ var n=S.dogs.length,v=S.dogs.filter(function(d){var s=state(d);return s==="ok"||s==="soon"}).length,
+ st=S.dogs.filter(function(d){return d.ster}).length,o=S.dogs.filter(function(d){var s=state(d);return s==="over"||s==="never"}).length;
+ $("#sTotal").textContent=n;$("#sVax").textContent=n?Math.round(v/n*100)+"%":"0%";
+ $("#sSter").textContent=n?Math.round(st/n*100)+"%":"0%";$("#sOver").textContent=o;
+}
+function corners(){var c={};S.dogs.forEach(function(d){c[d.corner]=1});S.feeds.forEach(function(f){c[f.corner]=1});return Object.keys(c).sort()}
+
+function vaxChip(d){var s=state(d),l=left(d);
+ if(s==="never")return'<span class="chip red">Not vaccinated</span>';
+ if(s==="over")return'<span class="chip red">Booster overdue '+(-l)+' d</span>';
+ if(s==="soon")return'<span class="chip amber">Booster due in '+l+' d</span>';
+ return'<span class="chip ok">Vaccinated · due '+fmt(due(d))+'</span>'}
+
+function renderDogs(){
+ var q=$("#q").value.trim().toLowerCase(),f=$("#f").value;
+ var list=S.dogs.filter(function(d){
+  if(q&&(d.name+" "+d.corner).toLowerCase().indexOf(q)<0)return false;
+  var s=state(d);
+  if(f==="over")return s==="over"||s==="never";
+  if(f==="unster")return !d.ster;
+  if(f==="ok")return d.ster&&(s==="ok"||s==="soon");
+  return true});
+ $("#dogList").innerHTML=list.length?list.map(function(d){
+  var s=state(d),bad=s==="over"||s==="never";
+  var ph=d.photo?'<img alt="Photo of '+esc(d.name)+'" src="'+d.photo+'">':esc(d.name.charAt(0).toUpperCase());
+  return'<article class="dog'+(bad?" over":"")+'"><div class="ph" style="background:hsl('+hue(d.name)+' 35% 38%)">'+ph+'</div><div class="b"><h3>'+esc(d.name)+'</h3><p class="corner">'+esc(d.corner)+'</p><div class="chips">'+vaxChip(d)+
+  '<span class="chip '+(d.ster?"ok":"amber")+'">'+(d.ster?"Sterilized":"Not sterilized")+'</span></div><div class="act">'+
+  '<button class="btn sm" data-a="vax" data-id="'+d.id+'">Record shot today</button>'+
+  (d.ster?"":'<button class="btn sm ghost" data-a="ster" data-id="'+d.id+'">Mark sterilized</button><button class="btn sm ghost" data-a="req" data-id="'+d.id+'">Request visit</button>')+
+  '<button class="btn sm ghost danger" data-a="del" data-id="'+d.id+'">Remove</button></div></div></article>'}).join("")
+ :'<div class="empty">No dogs match. Add a dog on the left or clear the search.</div>';
+}
+function renderBoost(){
+ var l=S.dogs.slice().sort(function(a,b){var x=left(a),y=left(b);return(x===null?-1e9:x)-(y===null?-1e9:y)});
+ $("#boostList").innerHTML=l.length?l.map(function(d){
+  var s=state(d),x=left(d),cls=s==="over"||s==="never"?"over":s==="soon"?"soon":"";
+  var big=s==="never"?"Never":x<0?Math.abs(x):x,small=s==="never"?"vaccinated":x<0?"days overdue":"days left";
+  var pct=s==="never"?100:Math.max(0,Math.min(100,Math.round((365-Math.max(x,0))/365*100)));
+  if(s==="over")pct=100;
+  return'<div class="row '+cls+'"><div><h3>'+esc(d.name)+'</h3><p>'+esc(d.corner)+(d.vax?" · last shot "+fmt(new Date(d.vax+"T00:00:00")):"")+'</p></div><div class="count">'+big+'<small>'+small+'</small></div><div class="bar"><i style="width:'+pct+'%"></i></div><div><button class="btn sm" data-a="vax" data-id="'+d.id+'">Record shot today</button></div></div>'}).join("")
+ :'<div class="empty">No dogs yet. Add one in the Dog registry.</div>';
+}
+function renderReqs(){
+ $("#reqList").innerHTML=S.reqs.length?S.reqs.slice().reverse().map(function(r){
+  return'<div class="row"><div><h3>'+esc(r.corner)+' · '+r.count+(r.count>1?" dogs":" dog")+'</h3><p>'+esc(r.name)+' · '+esc(r.contact)+' · '+fmt(new Date(r.date+"T00:00:00"))+'</p>'+(r.note?'<p>'+esc(r.note)+'</p>':"")+
+  '</div><div><select data-rs="'+r.id+'" aria-label="Status"><option'+(r.status==="Pending"?" selected":"")+'>Pending</option><option'+(r.status==="Team scheduled"?" selected":"")+'>Team scheduled</option><option'+(r.status==="Done"?" selected":"")+'>Done</option></select></div></div>'}).join("")
+ :'<div class="empty">No requests yet. Use the form to log an unsterilized pack for the municipal team.</div>';
+}
+function renderFeeds(){
+ var cs=corners();
+ $("#uncovered").textContent=(function(){var u=cs.filter(function(c){return !S.feeds.some(function(f){return f.corner===c})});return u.length?"No feeder yet at: "+u.join(", ")+".":"Every territory has at least one feeding slot."})();
+ if(!cs.length){$("#feedGrid").innerHTML='<div class="empty">Add dogs or book a slot to start the board.</div>';return}
+ var h='<table class="feed"><thead><tr><th>Territory</th>'+DAYS.map(function(d){return"<th>"+d+"</th>"}).join("")+'</tr></thead><tbody>';
+ cs.forEach(function(c){h+='<tr><th>'+esc(c)+'</th>';
+  DAYS.forEach(function(d,i){h+='<td>';
+   S.feeds.filter(function(f){return f.corner===c&&f.day===i}).sort(function(a,b){return a.slot<b.slot?1:-1}).forEach(function(f){
+    h+='<div class="slot '+f.slot+'"><span>'+(f.slot==="m"?"AM ":"PM ")+esc(f.name)+'</span><button data-a="unfeed" data-id="'+f.id+'" aria-label="Remove '+esc(f.name)+'">×</button></div>'});
+   h+='</td>'});h+='</tr>'});
+ $("#feedGrid").innerHTML=h+'</tbody></table>';
+}
+function renderAll(){stats();renderDogs();renderBoost();renderReqs();renderFeeds();
+ $("#corners").innerHTML=corners().map(function(c){return'<option value="'+esc(c)+'">'}).join("")}
+
+/* tabs */
+function tab(name){document.querySelectorAll("[data-tab]").forEach(function(b){b.setAttribute("aria-selected",b.dataset.tab===name)});
+ document.querySelectorAll(".panel").forEach(function(p){p.hidden=p.id!=="p-"+name})}
+document.querySelectorAll("[data-tab]").forEach(function(b){b.addEventListener("click",function(){tab(b.dataset.tab)})});
+
+/* photo resize */
+function readPhoto(file,cb){
+ if(!file)return cb("");
+ var r=new FileReader();r.onerror=function(){cb("")};
+ r.onload=function(){var im=new Image();im.onerror=function(){cb("")};
+  im.onload=function(){var w=360,k=Math.min(1,w/im.width),c=document.createElement("canvas");c.width=im.width*k;c.height=im.height*k;
+   c.getContext("2d").drawImage(im,0,0,c.width,c.height);cb(c.toDataURL("image/jpeg",.75))};im.src=r.result};
+ r.readAsDataURL(file)}
+
+$("#dogForm").addEventListener("submit",function(e){e.preventDefault();
+ var name=$("#dName").value.trim(),corner=$("#dCorner").value.trim();
+ if(!name||!corner)return;
+ readPhoto($("#dPhoto").files[0],function(p){
+  S.dogs.unshift({id:uid(),name:name,corner:corner,photo:p,vax:$("#dVax").value,ster:$("#dSter").checked});
+  save();renderAll();$("#dogForm").reset();toast(name+" added to the registry")})});
+
+$("#q").addEventListener("input",renderDogs);$("#f").addEventListener("change",renderDogs);
+
+document.addEventListener("click",function(e){
+ var b=e.target.closest("[data-a]");if(!b)return;
+ var a=b.dataset.a,id=b.dataset.id,d=S.dogs.filter(function(x){return x.id===id})[0];
+ if(a==="vax"&&d){d.vax=iso(today);save();renderAll();toast("Shot recorded for "+d.name+". Next booster in a year.")}
+ else if(a==="ster"&&d){d.ster=true;save();renderAll();toast(d.name+" marked sterilized")}
+ else if(a==="req"&&d){tab("ster");$("#rCorner").value=d.corner;$("#rCount").focus()}
+ else if(a==="del"&&d){if(b.dataset.sure){S.dogs=S.dogs.filter(function(x){return x.id!==id});save();renderAll();toast(d.name+" removed")}
+  else{b.dataset.sure="1";b.textContent="Tap again to remove";setTimeout(function(){if(b.isConnected){delete b.dataset.sure;b.textContent="Remove"}},3000)}}
+ else if(a==="unfeed"){S.feeds=S.feeds.filter(function(x){return x.id!==id});save();renderAll()}});
+
+$("#reqForm").addEventListener("submit",function(e){e.preventDefault();
+ S.reqs.push({id:uid(),corner:$("#rCorner").value.trim(),count:+$("#rCount").value,name:$("#rName").value.trim(),contact:$("#rContact").value.trim(),note:$("#rNote").value.trim(),status:"Pending",date:iso(today)});
+ save();renderAll();$("#reqForm").reset();$("#rCount").value=1;toast("Request logged as Pending")});
+$("#reqList").addEventListener("change",function(e){var id=e.target.dataset.rs;if(!id)return;
+ S.reqs.forEach(function(r){if(r.id===id)r.status=e.target.value});save();toast("Status updated")});
+
+$("#fDay").innerHTML=DAYS.map(function(d,i){return'<option value="'+i+'">'+d+'</option>'}).join("");
+$("#feedForm").addEventListener("submit",function(e){e.preventDefault();
+ var c=$("#fCorner").value.trim(),day=+$("#fDay").value,slot=$("#fSlot").value,m=$("#fMsg");
+ var clash=S.feeds.filter(function(f){return f.corner.toLowerCase()===c.toLowerCase()&&f.day===day&&f.slot===slot})[0];
+ if(clash){m.className="msg err";m.textContent=clash.name+" already feeds "+c+" on "+DAYS[day]+" "+(slot==="m"?"morning":"evening")+". Choose another slot.";return}
+ S.feeds.push({id:uid(),corner:c,day:day,slot:slot,name:$("#fName").value.trim()});
+ save();renderAll();m.className="msg";m.textContent="";$("#fName").value="";toast("Slot booked")});
+
+renderAll();
+})();
+</script>
+</body>
+</html>
